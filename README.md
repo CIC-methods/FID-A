@@ -11,3 +11,13 @@ Getting Started (requires a working internet connection):
 3. Now you are ready to start using the toolbox!
 
 IMPORTANT NOTE:  FID-A contains a folder of example MRS data that is useful for testing purposes.  However, the ONLY way to get this example data is to use option 1b above (The example data will not get downloaded using option 1a).  Also:  In order for option 1b to work properly, you need to have git installed, AND you also need to download and install the 'large file storage' (lfs) extension for git (https://git-lfs.github.com).  Follow the online instructions for installing git-lfs, and once you have successfully installed it, option 1b will properly download the example data (as well as the rest of the FID-A repository).  
+
+Required Toolboxes: Some functions in this toolkit make use of MATLAB Toolboxes.  The following MATLAB Toolboxes are required to be able to use all FID-A functions:
+   -> Statistics & Machine Learning Toolbox
+   -> Image Processing Toolbox
+   -> Signal Processing Toolbox
+   -> Parallel Computing Toolbox
+   -> MATLAB Parallel Server
+   -> Optimization Toolbox
+
+   
