@@ -105,10 +105,9 @@ isColumbia_sLASER=~isempty(strfind(sequence,'svs_slaser_cu'));  %Is this the Col
 %25 Oct 2018: Due to a recent change, the VE version of Jamie Near's MEGA-PRESS 
 %sequence also falls into this category. 
 if isSpecial ||... %Catches Ralf Mekle's and CIBM version of the SPECIAL sequence 
-        (contains(version,'vd','IgnoreCase',true) && isjnSpecial) ||... %and the VD/VE versions of Jamie Near's SPECIAL sequence
+        (~contains(version,'vb','IgnoreCase',true) && isjnSpecial) ||... %and Jamie Near's SPECIAL sequence (excluding VB versions)
         (isUniversal && isempty(twix_obj.hdr.MeasYaps.sWipMemBlock.alFree{8})) ||... %Catches Pavi's MEGA-PRESS sequence
-        (contains(version,'XA60','IgnoreCase',true)) && isjnSpecial ||... %and the XA60 version of Jamie Near's SPECIAL sequence
-        (contains(version,'vd','IgnoreCase',true) && isjnMP && twix_obj.image.NSet==1 );  %and the VD/VE versions of Jamie Near's MEGA-PRESS sequence
+        (~contains(version,'vb','IgnoreCase',true) && isjnMP && twix_obj.image.NSet==1 );  %and Jamie Near's MEGA-PRESS sequence (excluding VB versions)
                                                                         %NOTE:  I added the twix_obj.image.NSet==1 condition to the 
                                                                         %above 'if' statement becuase I found that there is a legacy 
                                                                         %version of jn_MEGA_GABA in which the version is 'vd', but the 
@@ -312,7 +311,7 @@ else
 end
 
 %Now index the dimension of the averages
-if strcmpi(version,'vd') || strcmpi(version,'ve') || strcmpi(version,'XA60')
+if contains(version,'vd','IgnoreCase',true) || contains(version,'ve','IgnoreCase',true) || strcmpi(version,'XA60')
     if isMinn_eja || isMinn_dkd
         dims.averages=find(strcmp(sqzDims,'Set'));
     else
@@ -353,7 +352,7 @@ end
 if ~isempty(dimsToIndex)
     %Now index the dimension of the sub-spectra
     if isjnseq  || isSpecial
-        if strcmpi(version,'vd') || strcmpi(version,'ve') || strcmpi(version,'XA60')
+        if contains(version,'vd','IgnoreCase',true) || contains(version,'ve','IgnoreCase',true) || strcmpi(version,'XA60')
             dims.subSpecs=find(strcmp(sqzDims,'Set'));
         else
             dims.subSpecs=find(strcmp(sqzDims,'Ida'));

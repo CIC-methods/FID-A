@@ -65,7 +65,7 @@ end
     out.specs=specs;
     out.sz=sz;
     out.dims=dims;
-    out.averages=1;
+    out.averages=in.averages/in.sz(in.dims.averages);
     
     %FILLING IN THE FLAGS
     out.flags=in.flags;
