@@ -55,4 +55,4 @@ ppmmax=ppmrange(ppmindex);
 
 %Now frequency shift the dataset so that the max peak appears at ppmrefval:
 frqshift=(ppmmax-ppmrefval)*in.txfrq/1e6;
-out=op_freqshift(in,(ppmmax-ppmrefval)*in.txfrq/1e6);
+out=op_freqshift(in,frqshift);
